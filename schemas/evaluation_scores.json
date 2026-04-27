@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvaluationScores",
+  "description": "Evaluation scores for model output",
+  "type": "object",
+  "required": ["output_id", "grammar", "specificity", "confidence", "final", "timestamp"],
+  "properties": {
+    "output_id": {
+      "type": "string",
+      "description": "Reference to model output"
+    },
+    "grammar": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Grammar correctness score"
+    },
+    "grammar_issues": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Grammar issues found"
+    },
+    "specificity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Specificity/detail score"
+    },
+    "specificity_details": {
+      "type": "object",
+      "properties": {
+        "specific_entities": {"type": "integer"},
+        "generic_phrases": {"type": "integer"},
+        "numerical_references": {"type": "integer"}
+      }
+    },
+    "claims": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Claim extraction score"
+    },
+    "extracted_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "type", "verified"],
+        "properties": {
+          "text": {"type": "string"},
+          "type": {"type": "string"},
+          "subject": {"type": "string"},
+          "predicate": {"type": "string"},
+          "verified": {"type": "boolean"}
+        }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Overall confidence score"
+    },
+    "confidence_signals": {
+      "type": "array",
+      "items": {"type": "number"}
+    },
+    "final": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Final aggregated score"
+    },
+    "weights_used": {
+      "type": "object",
+      "properties": {
+        "grammar": {"type": "number"},
+        "specificity": {"type": "number"},
+        "claims": {"type": "number"},
+        "confidence": {"type": "number"}
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Prompt",
+  "description": "Input prompt for model generation",
+  "type": "object",
+  "required": ["prompt_id", "text", "timestamp"],
+  "properties": {
+    "prompt_id": {
+      "type": "string",
+      "description": "Unique identifier for this prompt"
+    },
+    "text": {
+      "type": "string",
+      "description": "The prompt text to send to the model"
+    },
+    "system_prompt": {
+      "type": "string",
+      "description": "Optional system prompt override"
+    },
+    "model": {
+      "type": "string",
+      "description": "Target model for generation"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "default": 0.7
+    },
+    "max_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2048
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Arbitrary metadata key-value pairs"
+    }
+  }
+}

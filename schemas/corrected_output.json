@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CorrectedOutput",
+  "description": "Human-corrected model output for dataset storage",
+  "type": "object",
+  "required": ["correction_id", "output_id", "corrected_text", "timestamp"],
+  "properties": {
+    "correction_id": {
+      "type": "string",
+      "description": "Unique identifier for this correction"
+    },
+    "output_id": {
+      "type": "string",
+      "description": "Reference to original model output"
+    },
+    "prompt_id": {
+      "type": "string",
+      "description": "Reference to original prompt"
+    },
+    "original_text": {
+      "type": "string",
+      "description": "Text from original model output"
+    },
+    "corrected_text": {
+      "type": "string",
+      "description": "Human-corrected or edited text"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["accept_by_default", "reviewer_accepted", "reviewer_edited"],
+      "description": "How corrected text was obtained"
+    },
+    "failure_types": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Failure types that triggered correction"
+    },
+    "original_scores": {
+      "type": "object",
+      "properties": {
+        "grammar": {"type": "number"},
+        "specificity": {"type": "number"},
+        "claims": {"type": "number"},
+        "confidence": {"type": "number"},
+        "final": {"type": "number"}
+      }
+    },
+    "feedback_id": {
+      "type": "string",
+      "description": "Reference to human feedback record"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "description": "Reviewer who made correction"
+    },
+    "correction_type": {
+      "type": "string",
+      "enum": ["minor_edit", "major_edit", "full_rewrite", "auto_accepted"],
+      "description": "Magnitude of correction"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

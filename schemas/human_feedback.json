@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HumanFeedback",
+  "description": "Human reviewer feedback on model output",
+  "type": "object",
+  "required": ["feedback_id", "output_id", "verdict", "timestamp"],
+  "properties": {
+    "feedback_id": {
+      "type": "string",
+      "description": "Unique identifier for this feedback"
+    },
+    "output_id": {
+      "type": "string",
+      "description": "Reference to model output"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Reference to debug session"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["accept", "reject", "edit"],
+      "description": "Reviewer decision"
+    },
+    "failure_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["grammar", "specificity", "inaccurate", "harmful", "off_topic", "other"]
+      },
+      "description": "Types of failure (only if rejected)"
+    },
+    "original_score": {
+      "type": "number",
+      "description": "Model's score before review"
+    },
+    "reviewer_notes": {
+      "type": "string",
+      "description": "Optional notes from reviewer"
+    },
+    "reviewer_id": {
+      "type": "string",
+      "description": "Identifier for reviewer (for tracking)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}
